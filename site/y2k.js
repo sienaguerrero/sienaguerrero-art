@@ -174,8 +174,76 @@
     });
   };
 
+  Y2K.poll = function (poll) {
+    var inputs = Array.prototype.slice.call(poll.querySelectorAll('input[type="radio"]'));
+    var options = poll.querySelector(".y2k-poll-options");
+    var results = poll.querySelector(".y2k-poll-results");
+    if (!inputs.length || !options || !results || poll.dataset.y2kReady) return;
+    poll.dataset.y2kReady = "true";
+    var total = poll.querySelector(".y2k-poll-total");
+    var submit = poll.querySelector('[type="submit"]');
+    var peek = poll.querySelector("[data-poll-results]");
+    var peekLabel = peek && peek.textContent;
+    var yours = null;
+    var votes = function (input) { return parseInt(input.dataset.votes, 10) || 0; };
+    var plural = function (n) { return n + (n === 1 ? " vote" : " votes"); };
+    var span = function (cls, text) {
+      var node = document.createElement("span");
+      node.className = cls;
+      if (text) node.textContent = text;
+      return node;
+    };
+    var draw = function () {
+      var sum = inputs.reduce(function (all, input) { return all + votes(input); }, 0);
+      results.textContent = "";
+      inputs.forEach(function (input) {
+        var n = votes(input);
+        var pct = sum ? Math.round(n / sum * 100) : 0;
+        var li = document.createElement("li");
+        li.className = "y2k-poll-result" + (input === yours ? " is-yours" : "");
+        li.style.setProperty("--value", pct);
+        li.appendChild(span("y2k-poll-name", input.closest("label").textContent.trim()));
+        li.appendChild(span("y2k-poll-count", pct + "% (" + plural(n) + (input === yours ? ", yours" : "") + ")"));
+        li.appendChild(span("y2k-poll-bar")).setAttribute("aria-hidden", "true");
+        results.appendChild(li);
+      });
+      if (total) total.textContent = plural(sum) + " in all";
+      return sum;
+    };
+    var show = function (on) {
+      if (on) draw();
+      results.hidden = !on;
+      inputs.forEach(function (input) { input.closest("label").hidden = on; });
+      if (total) total.hidden = !on;
+      if (submit) submit.hidden = on;
+      if (peek) {
+        peek.hidden = !!yours;
+        peek.textContent = on ? (peek.dataset.pollResults || "Back to the vote") : peekLabel;
+        peek.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    };
+    if (poll.classList.contains("is-voted")) yours = inputs.filter(function (input) { return input.checked; })[0] || inputs[0];
+    show(!!yours);
+    if (peek) peek.addEventListener("click", function () { show(results.hidden); });
+    poll.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pick = inputs.filter(function (input) { return input.checked; })[0];
+      if (!pick || yours) return;
+      yours = pick;
+      pick.dataset.votes = votes(pick) + 1;
+      poll.classList.add("is-voted");
+      show(true);
+      results.setAttribute("tabindex", "-1");
+      results.focus();
+      var counts = {};
+      inputs.forEach(function (input) { counts[input.value] = votes(input); });
+      poll.dispatchEvent(new CustomEvent("y2k:vote", { bubbles: true, detail: { value: pick.value, votes: counts, total: draw() } }));
+    });
+  };
+
   Y2K.init = function (root) {
     root = root || document;
+    root.querySelectorAll(".y2k-poll").forEach(Y2K.poll);
     root.querySelectorAll(".y2k-dialog").forEach(Y2K.dialog);
     root.querySelectorAll("[data-dialog]").forEach(Y2K.opener);
     root.querySelectorAll('.y2k-tabs[role="tablist"]').forEach(Y2K.tabs);
