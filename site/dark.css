@@ -1,0 +1,44 @@
+.y2k-sky-dark {
+  --paper: #0d1b2a;
+  --ink: #e8eef6;
+  --mute: #a8b5c7;
+  --link: #7fdcf0;
+  --visited: #cfa9f7;
+  --silver: #223044;
+  --silver-hi: #3d4f69;
+  --silver-lo: #080f18;
+  --edge: #000000;
+  --panel-top: #14283a;
+  --btn-top: #33445c;
+  color-scheme: dark;
+}
+
+.y2k-sky-dark a:hover { color: var(--cyan); }
+
+.y2k-sky-dark .y2k-masthead,
+.y2k-sky-dark .y2k-footer {
+  background: linear-gradient(180deg, var(--panel-top) 0%, var(--paper) 100%);
+}
+
+.y2k-sky-dark .y2k-wordmark { -webkit-text-stroke-color: var(--sea); }
+
+.y2k-sky-dark .y2k-tagline,
+.y2k-sky-dark .y2k-footer,
+.y2k-sky-dark .y2k-radios legend { color: var(--foam); }
+
+.y2k-sky-dark .y2k-footer a { color: var(--link); }
+
+.y2k-sky-dark .y2k-radio span {
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--btn-top) 0%, var(--silver) 100%);
+}
+
+.y2k-sky-dark .y2k-radio span:hover { background: linear-gradient(180deg, var(--silver-hi), var(--btn-top)); }
+
+.y2k-sky-dark .y2k-radio input:checked + span {
+  color: #111827;
+  background: var(--butter);
+}
+
+.y2k-sky-dark .y2k-radio input:focus-visible + span,
+.y2k-sky-dark .y2k-winbtn:focus-visible { outline-color: var(--cyan); }
