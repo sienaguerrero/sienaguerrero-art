@@ -16,6 +16,12 @@ python3 -m http.server 4322 --bind 127.0.0.1 --directory /Users/sienaguerrero/Gi
 
 Then open http://127.0.0.1:4322.
 
+To have the page update each time you save HTML, CSS or JavaScript, use Vite instead. It needs Node, and a connection the first time; after that, add `--offline` after `npx` to run it without one.
+
+```bash
+npx vite@8 /Users/sienaguerrero/Github/sienaguerrero-art/site --port 4322
+```
+
 ## Adding a collection
 
 In `site/index.html`:
