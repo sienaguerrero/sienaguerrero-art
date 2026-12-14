@@ -3,6 +3,7 @@
   margin: 0 auto;
   padding: 20px 12px 32px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
@@ -16,7 +17,7 @@
 
 .sky-switch { margin: 0; }
 
-.y2k-wordmark { font-size: clamp(26px, 7.5vw, 54px); }
+.y2k-wordmark { font-size: clamp(24px, 7.5vw, 54px); }
 
 .cols {
   display: grid;
@@ -111,7 +112,7 @@
 }
 
 @media (max-width: 560px) {
-  .cols { grid-template-columns: 1fr; }
-  .card { padding: 24px 10px 96px 60px; }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 24px 10px 96px 60px; overflow-wrap: anywhere; }
   .stamp { right: 12px; bottom: 44px; }
 }
